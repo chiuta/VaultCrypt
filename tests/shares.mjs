@@ -177,7 +177,7 @@ await test('cap la cap: seif sigilat cu parola → părți → recuperare → pa
   await p.fill('#seal-pass', pass); await p.fill('#seal-pass2', pass);
   await p.click('.seg#seal-src button[data-src="text"]'); await p.fill('#seal-text', 'mesaj secret de test');
   await p.selectOption('#seal-iter', { index: 0 }).catch(() => {});
-  await p.click('#seal-go'); await p.waitForSelector('#seal-out textarea', { timeout: 30000 });
+  await p.click('#seal-go'); await p.waitForSelector('#seal-ack'); await p.check('#seal-ack'); await p.click('#seal-confirm'); await p.waitForSelector('#seal-out textarea', { timeout: 30000 });
   const armored = await p.evaluate(() => { const t = document.querySelector('#seal-out textarea'); return t ? t.value : document.querySelector('#seal-out').innerText; });
   assert(armored.includes('BEGIN VAULTCRYPT MESSAGE'), 'bloc blindat produs: ' + armored.slice(0, 200));
   await p.click('[data-act="shSplitFromSeal"]'); eq(await p.inputValue('#sh-secret'), pass); eq(await p.evaluate(() => document.querySelector('#view-share').classList.contains('on')), true);

@@ -28,6 +28,8 @@ await ctx.route(/^https?:/, (r) => { const u = r.request().url(); if (u.startsWi
   netReqs.push(u); r.abort(); });
 await ctx.addInitScript(() => { window.__csp = []; document.addEventListener('securitypolicyviolation', (e) => window.__csp.push(e.violatedDirective + ' ' + e.blockedURI)); });
 async function openApp() { const p = await ctx.newPage(); p.on('pageerror', (e) => pageErrors.push(current + ': ' + e.message)); await p.goto(APP); await p.waitForFunction(() => typeof doSeal === 'function'); return p; }
+/* 3.3.0: sigilarea cere confirmarea explicită „parolă pierdută = date pierdute”: bifează și apasă butonul de confirmare */
+const confirmSeal = async (p) => { await p.waitForSelector('#seal-ack'); await p.check('#seal-ack'); await p.click('#seal-confirm'); };
 const SLOW = 700; /* întârzie seal()/unseal() ca să existe o fereastră în care a doua apăsare e posibilă */
 const countCalls = (p) => p.evaluate((d) => { window.__calls = { seal: 0, unseal: 0 }; const s = window.seal, u = window.unseal; window.seal = async (...a) => { window.__calls.seal++; await new Promise((r) => setTimeout(r, d)); return s(...a); }; window.unseal = async (...a) => { window.__calls.unseal++; await new Promise((r) => setTimeout(r, d)); return u(...a); }; }, SLOW);
 
@@ -35,7 +37,7 @@ await test('Ctrl+Enter repetat în timpul sigilării pornește o singură deriva
   const p = await openApp(); await countCalls(p);
   await p.click('.tab[data-tab="seal"]'); await p.click('[data-src="text"]'); await p.fill('#seal-text', 'salut');
   await p.fill('#seal-pass', 'parola-foarte-lunga-1'); await p.fill('#seal-pass2', 'parola-foarte-lunga-1');
-  await p.click('#seal-go'); await p.keyboard.press('Control+Enter'); await p.keyboard.press('Control+Enter'); await p.keyboard.press('Control+Enter');
+  await p.click('#seal-go'); await confirmSeal(p); await p.keyboard.press('Control+Enter'); await p.keyboard.press('Control+Enter'); await p.keyboard.press('Control+Enter');
   await p.waitForSelector('#seal-out textarea', { timeout: 30000 }); await p.waitForTimeout(1500);
   eq(await p.evaluate(() => window.__calls.seal), 1, 'apeluri seal()'); assert(!(await p.isDisabled('#seal-go')), 'butonul reactivat la final'); await p.close();
 });
@@ -52,17 +54,38 @@ await test('Ctrl+Enter repetat în timpul deschiderii pornește o singură deriv
 await test('parola slabă confirmată („Sigilează oricum”) funcționează, dar nu rămâne reținută în memorie', async () => {
   const p = await openApp(); await p.click('.tab[data-tab="seal"]'); await p.click('[data-src="text"]'); await p.fill('#seal-text', 'x');
   await p.fill('#seal-pass', 'abcd'); await p.fill('#seal-pass2', 'abcd'); await p.click('#seal-go');
-  await p.waitForSelector('#seal-out button'); assert(!(await p.isVisible('#seal-out textarea')), 'încă nu s-a sigilat fără confirmare');
-  await p.click('#seal-out button'); await p.waitForSelector('#seal-out textarea', { timeout: 30000 });
+  await p.waitForSelector('#seal-confirm'); assert(!(await p.isVisible('#seal-out textarea')), 'încă nu s-a sigilat fără confirmare');
+  await confirmSeal(p); await p.waitForSelector('#seal-out textarea', { timeout: 30000 });
   eq(await p.evaluate(() => weakAckPass), null, 'weakAckPass trebuie golit'); 
-  await p.click('#seal-go'); await p.waitForSelector('#seal-out button'); assert(!(await p.isVisible('#seal-out textarea')), 'a doua sigilare cu aceeași parolă slabă cere din nou confirmarea');
+  await p.click('#seal-go'); await p.waitForSelector('#seal-confirm'); assert(!(await p.isVisible('#seal-out textarea')), 'a doua sigilare cu aceeași parolă slabă cere din nou confirmarea');
+  await p.close();
+});
+
+await test('confirmare explicită „parolă pierdută = date pierdute”: fără bifă nu se sigilează; după sigilare apare SHA-256 al containerului, iar la deschidere se verifică suma așteptată', async () => {
+  const p = await openApp(); await countCalls(p); const PW = 'parola-lunga-si-buna-1';
+  await p.click('.tab[data-tab="seal"]'); await p.click('[data-src="text"]'); await p.fill('#seal-text', 'mesaj de test'); await p.fill('#seal-pass', PW); await p.fill('#seal-pass2', PW);
+  await p.click('#seal-go'); await p.waitForSelector('#seal-ack');
+  assert(/pierdut|lost/i.test(await p.innerText('#seal-out')), 'avertismentul „parolă pierdută = date pierdute” e afișat');
+  assert(await p.isDisabled('#seal-confirm'), 'butonul de confirmare e dezactivat până la bifă'); eq(await p.evaluate(() => window.__calls.seal), 0, 'nicio sigilare înainte de confirmare');
+  assert(!(await p.isVisible('#seal-out textarea')), 'încă nu există bloc sigilat');
+  await p.check('#seal-ack'); assert(!(await p.isDisabled('#seal-confirm')), 'butonul se activează după bifă'); await p.uncheck('#seal-ack'); assert(await p.isDisabled('#seal-confirm'), 'debifarea îl dezactivează din nou');
+  await p.check('#seal-ack'); await p.click('#seal-confirm'); await p.waitForSelector('#seal-sha-val', { timeout: 30000 });
+  const arm = await p.inputValue('#seal-out textarea'); const shown = (await p.innerText('#seal-sha-val')).trim();
+  const body = arm.split('\n').filter((l) => l && !l.startsWith('-----')).join(''); const container = Buffer.from(body, 'base64');
+  eq(shown, crypto.createHash('sha256').update(container).digest('hex'), 'SHA-256 afișat = SHA-256 calculat independent peste octeții containerului');
+  await p.click('.tab[data-tab="unseal"]'); await p.click('#view-unseal [data-src="text"]'); await p.fill('#unseal-text', arm); await p.fill('#unseal-pass', PW);
+  await p.fill('#unseal-sha', '0'.repeat(64)); await p.click('#unseal-go'); await p.waitForSelector('#unseal-out .status.bad');
+  eq(await p.evaluate(() => window.__calls.unseal), 0, 'sumă greșită: decriptarea nu e încercată'); assert(/SHA-256/.test(await p.innerText('#unseal-out')), 'mesaj despre sumă');
+  await p.fill('#unseal-sha', 'abc'); await p.click('#unseal-go'); await p.waitForSelector('#unseal-out .status.bad'); eq(await p.evaluate(() => window.__calls.unseal), 0, 'format greșit: nu se încearcă');
+  await p.fill('#unseal-sha', shown.toUpperCase().replace(/(.{8})/g, '$1 ')); await p.click('#unseal-go'); await p.waitForSelector('#unseal-out textarea', { timeout: 30000 });
+  eq(await p.inputValue('#unseal-out textarea'), 'mesaj de test'); assert(/✓/.test(await p.innerText('#unseal-out .hint:last-child')), 'nota de sumă coincidentă');
   await p.close();
 });
 
 await test('nicio parolă/text în clar în localStorage, sessionStorage, cookie, IndexedDB sau Cache după sigilare și deschidere', async () => {
   const p = await openApp(); const PW = 'Parola-Unica-ZXQ-7731-ț', PT = 'TEXT-IN-CLAR-UNIC-QQ-4412';
   await p.click('.tab[data-tab="seal"]'); await p.click('[data-src="text"]'); await p.fill('#seal-text', PT); await p.fill('#seal-pass', PW); await p.fill('#seal-pass2', PW);
-  await p.click('#seal-go'); await p.waitForSelector('#seal-out textarea', { timeout: 30000 }); const arm = await p.inputValue('#seal-out textarea');
+  await p.click('#seal-go'); await confirmSeal(p); await p.waitForSelector('#seal-out textarea', { timeout: 30000 }); const arm = await p.inputValue('#seal-out textarea');
   await p.click('.tab[data-tab="unseal"]'); await p.click('#view-unseal [data-src="text"]'); await p.fill('#unseal-text', arm); await p.fill('#unseal-pass', PW); await p.click('#unseal-go'); await p.waitForSelector('#unseal-out textarea', { timeout: 30000 });
   await p.click('.tab[data-tab="share"]'); await p.fill('#sh-secret', PW); await p.fill('#sh-n', '3'); await p.fill('#sh-k', '2'); await p.click('#sh-go'); await p.waitForSelector('.sh-card');
   const dump = await p.evaluate(async () => { const o = { ls: {}, ss: {}, cookie: document.cookie, idb: [], caches: [] }; for (let i = 0; i < localStorage.length; i++) o.ls[localStorage.key(i)] = localStorage.getItem(localStorage.key(i)); for (let i = 0; i < sessionStorage.length; i++) o.ss[sessionStorage.key(i)] = sessionStorage.getItem(sessionStorage.key(i)); try { o.idb = (await indexedDB.databases()).map((d) => d.name); } catch (e) {} try { o.caches = await caches.keys(); } catch (e) {} return o; });

@@ -1,5 +1,12 @@
 # Jurnal de modificări — VaultCrypt
 
+## 3.3.0 — 2026-11-29
+
+- Nou: la fiecare sigilare apare o confirmare explicită „parolă pierdută = date pierdute” (bifă obligatorie, butonul „Confirmă și sigilez” rămâne dezactivat până la bifare); pentru parole sub 12 caractere confirmarea include și avertismentul de parolă slabă („Sigilează oricum”). Nimic nu se sigilează fără confirmare.
+- Nou: după sigilare se afișează SHA-256 al containerului (octeții `.vault`, respectiv ai blocului armurat), cu buton de copiere și nota că nu înlocuiește parola și nu dovedește cine l-a creat. La deschidere, câmpul opțional „Sumă de control SHA-256 așteptată” verifică containerul înainte de derivarea cheii: o sumă care nu coincide oprește operația cu mesaj clar (fișier corupt sau modificat).
+- Teste noi pe vectori cunoscuți (`tests/vectori.test.mjs`, 25 de verificări): SHA-256 (FIPS 180-4), PBKDF2-HMAC-SHA256 (RFC 7914 și seria password/salt), AES-256-GCM (NIST, cazul 16), `deriveKey` din aplicație față de `node:crypto`, un container „de aur” cu octeți fixați, suma de control afișată, și caracterizarea indicatorului de forță a parolei (care exista deja; euristică, nu garanție). `tests/cripto-ui.mjs` are un test nou pentru confirmare și sumă de control.
+- Algoritmii, formatul `.vault` și numărul de iterații NU s-au schimbat; fișierele create de versiunile anterioare se deschid ca înainte. Textele noi în limbile neromâne sunt traduse asistat de AI și nerevizuite de vorbitori nativi.
+
 ## 3.2.3 — 2026-11-20
 
 - fff-kit 1.8.1: când `localStorage`/`sessionStorage` aruncă sau lipsesc (cookie-uri și date de site blocate, WebView fără stocare, `<iframe sandbox>`), kitul pune în loc o stocare în memorie, iar pagina pornește în loc să se oprească; datele nu se păstrează după închiderea paginii

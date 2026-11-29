@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version:** 3.2.3 · **Last updated:** 2026-11-22
+**Version:** 3.3.0 · **Last updated:** 2026-11-29
 
 **Status:** experimental · **Offline:** complete
 
@@ -87,6 +87,9 @@ MIT, per the header of `index.html`; see `LICENSE`.
 Internal check (not an independent audit): 2026-10-10
 
 ## History / Changelog
+
+### 3.3.0 — 2026-11-29
+- Sealing now asks for an explicit confirmation: "Lost password = lost data" (required checkbox; no recovery exists). After sealing, the SHA-256 of the container is shown (to note down separately); when opening, an optional "expected SHA-256" field verifies the container before any key derivation. New known-answer tests `tests/vectori.test.mjs` (FIPS 180-4, RFC 7914, NIST GCM, a fixed golden container, password-strength indicator characterization). Algorithms and file format unchanged. New texts in non-Romanian languages are AI-assisted translations, not reviewed by native speakers.
 
 ### 3.1.1 — 2026-10-28
 - Cryptographic code review by Claude (AI), on request - **not an independent audit**: report in `docs/REVIZUIRE-CRIPTO.md`. Fixes (file format unchanged, 3.0.1/3.1.0 files still open): strict bounds checking of the decrypted payload; Ctrl+Enter no longer starts overlapping key derivations; a confirmed weak passphrase is no longer kept in a global variable. New tests `tests/cripto.test.mjs`, `tests/cripto-ui.mjs`.

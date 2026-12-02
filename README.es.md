@@ -34,7 +34,7 @@ Los archivos se leen íntegramente en memoria (varias veces durante el cifrado):
 La CSP ya no permite `'unsafe-inline'` para scripts: el único script de la página está autorizado mediante un hash SHA-256 en la metaetiqueta CSP (tras cualquier cambio en el script hay que recalcular el hash), y los manejadores inline se han sustituido por delegación de eventos. Los estilos inline siguen permitidos. Los archivos grandes se procesan íntegramente en memoria.
 
 ## Licencia
-MIT, según la cabecera de `index.html`; consulta `LICENSE`.
+Apache-2.0, según la cabecera de `index.html`; consulta `LICENSE`.
 
 Auditoría: 2026-10-10
 

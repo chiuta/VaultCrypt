@@ -34,7 +34,7 @@ Dateien werden vollständig in den Speicher gelesen (beim Verschlüsseln mehrfac
 Die CSP erlaubt `'unsafe-inline'` für Skripte nicht mehr: Das einzige Skript der Seite wird über einen SHA-256-Hash im CSP-Meta-Tag autorisiert (nach jeder Änderung am Skript muss der Hash neu berechnet werden), und Inline-Handler wurden durch Event-Delegation ersetzt. Inline-Stile bleiben erlaubt. Große Dateien werden vollständig im Speicher verarbeitet.
 
 ## Lizenz
-MIT, gemäß dem Header von `index.html`; siehe `LICENSE`.
+Apache-2.0, gemäß dem Header von `index.html`; siehe `LICENSE`.
 
 Audit: 2026-10-10
 

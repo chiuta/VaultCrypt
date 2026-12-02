@@ -34,7 +34,7 @@ A fájlokat a program teljes egészében beolvassa a memóriába (titkosítás k
 A CSP már nem engedélyezi az `'unsafe-inline'` értéket a szkriptekhez: az oldal egyetlen szkriptjét SHA-256 hash engedélyezi a CSP meta címkében (a szkript bármilyen módosítása után a hasht újra kell számolni), az inline eseménykezelőket pedig eseménydelegálás váltotta fel. Az inline stílusok továbbra is engedélyezettek. A nagy fájlokat a program teljes egészében a memóriában dolgozza fel.
 
 ## Licenc
-MIT, az `index.html` fejléce szerint; lásd: `LICENSE`.
+Apache-2.0, az `index.html` fejléce szerint; lásd: `LICENSE`.
 
 Audit: 2026-10-10
 

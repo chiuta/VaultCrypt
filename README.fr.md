@@ -34,7 +34,7 @@ Les fichiers sont lus intégralement en mémoire (plusieurs fois pendant le chif
 La CSP n'autorise plus `'unsafe-inline'` pour les scripts : l'unique script de la page est autorisé par un hachage SHA-256 dans la balise meta CSP (après toute modification du script, le hachage doit être recalculé), et les gestionnaires inline ont été remplacés par une délégation d'événements. Les styles inline restent autorisés. Les fichiers volumineux sont traités intégralement en mémoire.
 
 ## Licence
-MIT, conformément à l'en-tête de `index.html` ; voir `LICENSE`.
+Apache-2.0, conformément à l'en-tête de `index.html` ; voir `LICENSE`.
 
 Audit : 2026-10-10
 

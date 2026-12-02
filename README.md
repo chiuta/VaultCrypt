@@ -82,7 +82,7 @@ Files are read entirely into memory (several times over during encryption): prac
 The CSP no longer allows `'unsafe-inline'` for scripts: the page's single script is authorized by a SHA-256 hash in the CSP meta tag (the hash must be recomputed after any change to the script), and inline handlers have been replaced with event delegation. Inline styles remain allowed. Large files are processed entirely in memory.
 
 ## License
-MIT, per the header of `index.html`; see `LICENSE`.
+Apache-2.0, per the header of `index.html`; see `LICENSE`.
 
 Internal check (not an independent audit): 2026-10-10
 

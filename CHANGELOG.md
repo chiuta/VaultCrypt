@@ -1,5 +1,9 @@
 # Jurnal de modificări — VaultCrypt
 
+## Nepublicat (claude/improve-2026-12)
+
+- Mesaj `<noscript>` în 8 limbi (ro, en, de, es, fr, hu, it, pt), fără stiluri inline sau resurse externe; test static `tests/noscript.test.mjs`.
+
 ## Nepublicat
 
 - Securitate: parola pentru sigilări noi are minimum 12 caractere (fără opțiunea „sigilează oricum”); deschiderea rămâne compatibilă cu orice lungime. Indicator de lungime în direct. Butoanele de distribuire socială sunt dezactivate (`fff-share` off). README-uri: numerele de iterații aliniate cu codul (600.000 / 1.000.000; 310.000 doar legacy la deschidere).

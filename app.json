@@ -19,8 +19,8 @@
     "vaultcrypt.lang",
     "vaultcrypt.sec"
   ],
-  "sizeBytes": 731560,
-  "sha256": "d943cfd49e69ec2b0729cea88e1851239e1e4a0b1c06e78742565b1a49f5e93f",
+  "sizeBytes": 732598,
+  "sha256": "45e05020ee9b29523dd07e822cf1e6449b4703fbdfef320006f0115c45e62aeb",
   "csp": {
     "present": true,
     "directives": {
@@ -73,7 +73,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",

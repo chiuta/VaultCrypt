@@ -144,7 +144,10 @@ for (const [nm, ver, pl] of [
 {
   const nfc = 'Parolă-ț-ș-2026'.normalize('NFC'), nfd = nfc.normalize('NFD'); const c = await api.seal(items, nfc, 1000);
   ok('caracterizare: parola NFC se deschide cu NFC', (await code(() => api.unseal(c, nfc))) === 'OK');
-  ok('caracterizare: aceeași parolă în NFD NU deschide (nu se normalizează)', (await code(() => api.unseal(c, nfd))) === 'AUTH');
+  ok('p0/unicode: aceeași parolă în NFD deschide un fișier creat cu NFC (încercare de rezervă NFC/NFD)', (await code(() => api.unseal(c, nfd))) === 'OK');
+  const cD = await api.seal(items, nfd, 1000);
+  ok('p0/unicode: fișier creat cu parola NFD se deschide cu NFC', (await code(() => api.unseal(cD, nfc))) === 'OK');
+  ok('p0/unicode: parolă greșită rămâne AUTH (fără variantă care să o salveze)', (await code(() => api.unseal(c, nfd + 'x'))) === 'AUTH');
   ok('caracterizare: ș (U+0219, virgulă) ≠ ş (U+015F, sedilă) — alt fișier nu se deschide', (await code(() => api.unseal(c, nfc.replace('ș', 'ş')))) === 'AUTH');
 }
 

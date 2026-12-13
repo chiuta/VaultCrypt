@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vaultcrypt.chiuta.ro/sitemap.xml

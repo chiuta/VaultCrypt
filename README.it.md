@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versione:** 3.2.4 · **Ultimo aggiornamento:** 2026-11-30
+**Versione:** 3.2.5 · **Ultimo aggiornamento:** 2026-12-13
 
 **Stato:** sperimentale · **Offline:** completo
 

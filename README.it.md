@@ -62,7 +62,7 @@ Audit: 2026-10-10
 - 2.0.4 — 2026-10-12: la versione e la data dell'ultimo aggiornamento sono mostrate nell'app
 
 ### 11 ottobre 2026 (v2.0.3)
-- File di grandi dimensioni: testato davvero (Chromium, offline) — 120 MB e 380 MB vengono sigillati e dissigillati in modo identico (≈5 s ciascuno a 310.000 iterazioni), ma a ≈860 MB la scheda si blocca al download. Per questo, da 150 MB compare una nota «dati voluminosi» durante l'operazione, e oltre 400 MB l'app rifiuta con un messaggio chiaro (invece di bloccare la scheda); gli errori di memoria hanno un messaggio proprio, in tutte e 6 le lingue. Il limite vale anche per la dissigillatura.
+- File di grandi dimensioni: testato davvero (Chromium, offline) — 120 MB e 380 MB vengono sigillati e dissigillati in modo identico (≈5 s ciascuno a 310.000 iterazioni, il vecchio valore predefinito; le attuali 600.000 richiedono circa il doppio), ma a ≈860 MB la scheda si blocca al download. Per questo, da 150 MB compare una nota «dati voluminosi» durante l'operazione, e oltre 400 MB l'app rifiuta con un messaggio chiaro (invece di bloccare la scheda); gli errori di memoria hanno un messaggio proprio, in tutte e 6 le lingue. Il limite vale anche per la dissigillatura.
 - Versione v2.0.3 nel piè di pagina.
 
 ### 11 ottobre 2026 (v2.0.2)

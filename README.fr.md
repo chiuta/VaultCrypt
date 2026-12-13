@@ -62,7 +62,7 @@ Audit : 2026-10-10
 - 2.0.4 — 2026-10-12 : la version et la date de la dernière mise à jour sont affichées dans l'application
 
 ### 11 octobre 2026 (v2.0.3)
-- Fichiers volumineux : testé pour de bon (Chromium, hors ligne) — 120 Mo et 380 Mo sont scellés et descellés à l'identique (≈5 s chacun à 310 000 itérations), mais à ≈860 Mo l'onglet se bloque au téléchargement. C'est pourquoi, à partir de 150 Mo, une note « données volumineuses » apparaît pendant l'opération, et au-delà de 400 Mo l'application refuse avec un message clair (au lieu de bloquer l'onglet) ; les erreurs de mémoire ont leur propre message, dans les 6 langues. La limite s'applique aussi au descellement.
+- Fichiers volumineux : testé pour de bon (Chromium, hors ligne) — 120 Mo et 380 Mo sont scellés et descellés à l'identique (≈5 s chacun à 310 000 itérations, l'ancienne valeur par défaut ; les 600 000 actuelles prennent environ deux fois plus), mais à ≈860 Mo l'onglet se bloque au téléchargement. C'est pourquoi, à partir de 150 Mo, une note « données volumineuses » apparaît pendant l'opération, et au-delà de 400 Mo l'application refuse avec un message clair (au lieu de bloquer l'onglet) ; les erreurs de mémoire ont leur propre message, dans les 6 langues. La limite s'applique aussi au descellement.
 - Version v2.0.3 dans le pied de page.
 
 ### 11 octobre 2026 (v2.0.2)

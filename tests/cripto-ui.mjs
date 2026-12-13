@@ -49,13 +49,14 @@ await test('Ctrl+Enter repetat în timpul deschiderii pornește o singură deriv
   await p.keyboard.press('Control+Enter'); await p.waitForTimeout(2500); eq(await p.evaluate(() => window.__calls.unseal), 2, 'o a doua deschidere, după final, e permisă'); await p.close();
 });
 
-await test('parola slabă confirmată („Sigilează oricum”) funcționează, dar nu rămâne reținută în memorie', async () => {
+await test('parolă nouă < 12 caractere este refuzată (fără „Sigilează oricum”); 12 caractere se acceptă', async () => {
   const p = await openApp(); await p.click('.tab[data-tab="seal"]'); await p.click('[data-src="text"]'); await p.fill('#seal-text', 'x');
-  await p.fill('#seal-pass', 'abcd'); await p.fill('#seal-pass2', 'abcd'); await p.click('#seal-go');
-  await p.waitForSelector('#seal-out button'); assert(!(await p.isVisible('#seal-out textarea')), 'încă nu s-a sigilat fără confirmare');
-  await p.click('#seal-out button'); await p.waitForSelector('#seal-out textarea', { timeout: 30000 });
-  eq(await p.evaluate(() => weakAckPass), null, 'weakAckPass trebuie golit'); 
-  await p.click('#seal-go'); await p.waitForSelector('#seal-out button'); assert(!(await p.isVisible('#seal-out textarea')), 'a doua sigilare cu aceeași parolă slabă cere din nou confirmarea');
+  await p.fill('#seal-pass', 'abcdefghijk'); await p.fill('#seal-pass2', 'abcdefghijk'); await p.click('#seal-go');
+  await p.waitForSelector('#seal-out .bad, #seal-out [class*="bad"]'); assert(!(await p.isVisible('#seal-out textarea')), 'nu se sigilează sub 12 caractere');
+  assert((await p.locator('#seal-out button').count()) === 0, 'nu există buton de confirmare a parolei slabe');
+  assert(/11\/12/.test(await p.textContent('#seal-meter-ct')), 'indicatorul de lungime 11/12');
+  await p.fill('#seal-pass', 'abcdefghijkl'); await p.fill('#seal-pass2', 'abcdefghijkl'); await p.click('#seal-go');
+  await p.waitForSelector('#seal-out textarea', { timeout: 30000 });
   await p.close();
 });
 

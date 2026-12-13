@@ -1,5 +1,9 @@
 # Jurnal de modificări — VaultCrypt
 
+## Nepublicat
+
+- Securitate: parola pentru sigilări noi are minimum 12 caractere (fără opțiunea „sigilează oricum”); deschiderea rămâne compatibilă cu orice lungime. Indicator de lungime în direct. Butoanele de distribuire socială sunt dezactivate (`fff-share` off). README-uri: numerele de iterații aliniate cu codul (600.000 / 1.000.000; 310.000 doar legacy la deschidere).
+
 ## 3.2.5 — 2026-12-13
 
 - SEO: canonical către domeniul propriu, Open Graph/Twitter, JSON-LD WebApplication, robots.txt, sitemap.xml; PromptVault/TranslateHub/VoiceAtelier: hreflang și JSON-LD aliniate la domeniul real.

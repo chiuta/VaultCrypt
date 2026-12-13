@@ -62,7 +62,7 @@ Auditoria: 2026-10-10
 - 2.0.4 — 2026-10-12: a versão e a data da última atualização são apresentadas na aplicação
 
 ### 11 de outubro de 2026 (v2.0.3)
-- Ficheiros grandes: testado a sério (Chromium, offline) — 120 MB e 380 MB são selados e desselados de forma idêntica (≈5 s cada, com 310 000 iterações), mas com ≈860 MB o separador bloqueia na transferência. Por isso, a partir de 150 MB surge uma nota de «dados volumosos» durante a operação, e acima de 400 MB a aplicação recusa com uma mensagem clara (em vez de bloquear o separador); os erros de memória têm mensagem própria, nas 6 línguas. O limite aplica-se também ao dessselar.
+- Ficheiros grandes: testado a sério (Chromium, offline) — 120 MB e 380 MB são selados e desselados de forma idêntica (≈5 s cada, com 310 000 iterações, o antigo valor por omissão; as atuais 600 000 demoram cerca do dobro), mas com ≈860 MB o separador bloqueia na transferência. Por isso, a partir de 150 MB surge uma nota de «dados volumosos» durante a operação, e acima de 400 MB a aplicação recusa com uma mensagem clara (em vez de bloquear o separador); os erros de memória têm mensagem própria, nas 6 línguas. O limite aplica-se também ao dessselar.
 - Versão v2.0.3 no rodapé.
 
 ### 11 de outubro de 2026 (v2.0.2)

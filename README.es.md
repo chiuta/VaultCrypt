@@ -62,7 +62,7 @@ Auditoría: 2026-10-10
 - 2.0.4 — 2026-10-12: la versión y la fecha de la última actualización se muestran en la aplicación
 
 ### 11 de octubre de 2026 (v2.0.3)
-- Archivos grandes: probado de verdad (Chromium, sin conexión) — 120 MB y 380 MB se sellan y se desellan de forma idéntica (≈5 s cada uno con 310.000 iteraciones), pero con ≈860 MB la pestaña se bloquea al descargar. Por eso, a partir de 150 MB aparece una nota de «datos grandes» durante la operación, y por encima de 400 MB la aplicación rechaza con un mensaje claro (en lugar de bloquear la pestaña); los errores de memoria tienen su propio mensaje, en los 6 idiomas. El límite se aplica también al desellar.
+- Archivos grandes: probado de verdad (Chromium, sin conexión) — 120 MB y 380 MB se sellan y se desellan de forma idéntica (≈5 s cada uno con 310.000 iteraciones, el valor anterior; las 600.000 actuales tardan el doble), pero con ≈860 MB la pestaña se bloquea al descargar. Por eso, a partir de 150 MB aparece una nota de «datos grandes» durante la operación, y por encima de 400 MB la aplicación rechaza con un mensaje claro (en lugar de bloquear la pestaña); los errores de memoria tienen su propio mensaje, en los 6 idiomas. El límite se aplica también al desellar.
 - Versión v2.0.3 en el pie de página.
 
 ### 11 de octubre de 2026 (v2.0.2)

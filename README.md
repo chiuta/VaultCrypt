@@ -28,7 +28,7 @@ In-browser encryption/decryption of files and text, in a single `index.html` (8 
 
 **Key derivation (KDF)**
 - Default algorithm: **PBKDF2** with HMAC-SHA-256 (Web Crypto `deriveKey`); containers v1/v2 are unchanged. Since 3.1.0 there is also an **optional Argon2id** level (see below); scrypt is not used.
-- Iterations: **600,000** ("High", default) or **1,000,000** ("Paranoid"). The count is stored in the container header; when opening, values from 1 to 10,000,000 are accepted (anything else is refused to avoid a crafted header freezing the browser). Older containers may carry lower counts (e.g. 310,000) and still open.
+- Iterations: **600,000** ("High", default) or **1,000,000** ("Paranoid"). The count is stored in the container header; when opening, values from 1 to 10,000,000 are accepted (anything else is refused to avoid a crafted header freezing the browser). Legacy containers (earlier default 310,000, or any count in that range) still open; new seals always use 600,000 or more (or Argon2id). New passphrases must have at least 12 characters; opening an existing container accepts any length.
 - Salt: 16 random bytes (`crypto.getRandomValues`), new for every container.
 - Passphrase: the UTF-8 bytes of the text exactly as typed, **without Unicode normalization** (the `.fff.json` backup, a separate feature, does normalize to NFC). Minimum 4 characters; below 12 the app warns and asks for an explicit "Seal anyway".
 - Derived key: AES-256, non-extractable.
@@ -113,7 +113,7 @@ Internal check (not an independent audit): 2026-10-10
 - 2.0.4 — 2026-10-12: the version and the date of the last update are shown in the app
 
 ### 11 October 2026 (v2.0.3)
-- Large files: really tested (Chromium, offline) — 120 MB and 380 MB are sealed and unsealed identically (≈5 s each at 310,000 iterations), but at ≈860 MB the tab freezes on download. That is why, from 150 MB, a "large data" note appears during the operation, and above 400 MB the app refuses with a clear message (instead of freezing the tab); memory errors get their own message, in all 6 languages. The limit also applies to unsealing.
+- Large files: really tested (Chromium, offline) — 120 MB and 380 MB are sealed and unsealed identically (≈5 s each at 310,000 iterations, the former default; the current 600,000 takes about twice as long), but at ≈860 MB the tab freezes on download. That is why, from 150 MB, a "large data" note appears during the operation, and above 400 MB the app refuses with a clear message (instead of freezing the tab); memory errors get their own message, in all 6 languages. The limit also applies to unsealing.
 - Version v2.0.3 in the footer.
 
 ### 11 October 2026 (v2.0.2)

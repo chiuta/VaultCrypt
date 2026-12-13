@@ -62,7 +62,7 @@ Audit: 2026-10-10
 - 2.0.4 — 2026-10-12: Die Version und das Datum der letzten Aktualisierung werden in der App angezeigt
 
 ### 11. Oktober 2026 (v2.0.3)
-- Große Dateien: tatsächlich getestet (Chromium, offline) — 120 MB und 380 MB werden identisch versiegelt und entsiegelt (je ≈5 s bei 310.000 Iterationen), aber bei ≈860 MB blockiert der Tab beim Download. Deshalb erscheint ab 150 MB während des Vorgangs ein Hinweis „große Datenmenge“, und über 400 MB lehnt die App mit einer klaren Meldung ab (statt den Tab zu blockieren); Speicherfehler erhalten eine eigene Meldung, in allen 6 Sprachen. Die Grenze gilt auch beim Entsiegeln.
+- Große Dateien: tatsächlich getestet (Chromium, offline) — 120 MB und 380 MB werden identisch versiegelt und entsiegelt (je ≈5 s bei 310.000 Iterationen, dem früheren Standard; die aktuellen 600.000 dauern etwa doppelt so lang), aber bei ≈860 MB blockiert der Tab beim Download. Deshalb erscheint ab 150 MB während des Vorgangs ein Hinweis „große Datenmenge“, und über 400 MB lehnt die App mit einer klaren Meldung ab (statt den Tab zu blockieren); Speicherfehler erhalten eine eigene Meldung, in allen 6 Sprachen. Die Grenze gilt auch beim Entsiegeln.
 - Version v2.0.3 in der Fußzeile.
 
 ### 11. Oktober 2026 (v2.0.2)

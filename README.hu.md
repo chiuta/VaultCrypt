@@ -62,7 +62,7 @@ Audit: 2026-10-10
 - 2.0.4 — 2026-10-12: a verzió és az utolsó frissítés dátuma megjelenik az alkalmazásban
 
 ### 2026. október 11. (v2.0.3)
-- Nagy fájlok: valóban kipróbálva (Chromium, offline) — a 120 MB-os és a 380 MB-os fájl egyaránt azonosan lezárható és feloldható (kb. 5 s mindkettő 310 000 iterációnál), de ≈860 MB-nál a lap letöltéskor lefagy. Ezért 150 MB-tól a művelet közben „nagy adatmennyiség” megjegyzés jelenik meg, 400 MB felett pedig az alkalmazás egyértelmű üzenettel elutasítja a műveletet (a lap lefagyasztása helyett); a memóriahibák saját üzenetet kapnak, mind a 6 nyelven. A korlát a feloldásra is érvényes.
+- Nagy fájlok: valóban kipróbálva (Chromium, offline) — a 120 MB-os és a 380 MB-os fájl egyaránt azonosan lezárható és feloldható (kb. 5 s mindkettő 310 000 iterációnál, a korábbi alapértéknél; a mostani 600 000 nagyjából kétszer annyi ideig tart), de ≈860 MB-nál a lap letöltéskor lefagy. Ezért 150 MB-tól a művelet közben „nagy adatmennyiség” megjegyzés jelenik meg, 400 MB felett pedig az alkalmazás egyértelmű üzenettel elutasítja a műveletet (a lap lefagyasztása helyett); a memóriahibák saját üzenetet kapnak, mind a 6 nyelven. A korlát a feloldásra is érvényes.
 - A v2.0.3 verzió a láblécben.
 
 ### 2026. október 11. (v2.0.2)

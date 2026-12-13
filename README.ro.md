@@ -32,7 +32,7 @@ Criptare/decriptare de fișiere și text în browser, într-un singur `index.htm
 
 **Derivarea cheii (KDF)**
 - Algoritm implicit: **PBKDF2** cu HMAC-SHA-256 (`deriveKey` din Web Crypto); containerele v1/v2 sunt neschimbate. Din 3.1.0 există și un nivel **opțional Argon2id** (vezi mai jos); scrypt nu este folosit.
-- Iterații: **600.000** („High”, implicit) sau **1.000.000** („Paranoid”). Numărul este scris în antetul containerului; la deschidere se acceptă valori de la 1 la 10.000.000 (altfel se refuză, ca un antet fabricat să nu blocheze browserul). Containere mai vechi pot avea numere mai mici (ex. 310.000) și se deschid în continuare.
+- Iterații: **600.000** („High”, implicit) sau **1.000.000** („Paranoid”). Numărul este scris în antetul containerului; la deschidere se acceptă valori de la 1 la 10.000.000 (altfel se refuză, ca un antet fabricat să nu blocheze browserul). Containerele vechi (implicitul anterior 310.000 sau orice număr din acest interval) se deschid în continuare; sigilările noi folosesc mereu 600.000 sau mai mult (ori Argon2id). Parolele noi au minimum 12 caractere; la deschiderea unui container existent se acceptă orice lungime.
 - Sare: 16 octeți aleatori (`crypto.getRandomValues`), nouă la fiecare container.
 - Parola: octeții UTF-8 ai textului exact cum a fost tastat, **fără normalizare Unicode** (copia de siguranță `.fff.json`, o funcție separată, normalizează în NFC). Minimum 4 caractere; sub 12 aplicația avertizează și cere „Sigilează oricum”.
 - Cheia derivată: AES-256, neexportabilă.
@@ -118,7 +118,7 @@ Verificare internă (nu audit independent): 2026-10-10
 - 2.0.4 — 2026-10-12: versiunea și data ultimei actualizări sunt afișate în aplicație
 
 ### 11 octombrie 2026 (v2.0.3)
-- Fișiere mari: testat pe bune (Chromium, offline) — 120 MB și 380 MB se sigilează și se desigilează identic (≈5 s fiecare la 310.000 iterații), dar la ≈860 MB fila se blochează la descărcare. De aceea, de la 150 MB apare o notă „date mari” în timpul operației, iar peste 400 MB aplicația refuză cu un mesaj clar (în loc să blocheze fila); erorile de memorie primesc mesaj propriu, în cele 6 limbi. Limita se aplică și la desigilare.
+- Fișiere mari: testat pe bune (Chromium, offline) — 120 MB și 380 MB se sigilează și se desigilează identic (≈5 s fiecare la 310.000 iterații, fostul implicit; cele 600.000 actuale durează cam dublu), dar la ≈860 MB fila se blochează la descărcare. De aceea, de la 150 MB apare o notă „date mari” în timpul operației, iar peste 400 MB aplicația refuză cu un mesaj clar (în loc să blocheze fila); erorile de memorie primesc mesaj propriu, în cele 6 limbi. Limita se aplică și la desigilare.
 - Versiune v2.0.3 în subsol.
 
 ### 11 octombrie 2026 (v2.0.2)

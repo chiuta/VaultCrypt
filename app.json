@@ -19,8 +19,8 @@
     "vaultcrypt.lang",
     "vaultcrypt.sec"
   ],
-  "sizeBytes": 732259,
-  "sha256": "6d337a0fb9ffc363a85b69f1d20e51d14c1315d1dec285f859330acb0a47ceb8",
+  "sizeBytes": 761850,
+  "sha256": "cb33df958208ffd0297c28dd468bf5cb944aa96e7d273cdc6201116a996babce",
   "csp": {
     "present": true,
     "directives": {
@@ -68,12 +68,13 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr"
     ]
   },
   "kit": {
-    "version": "1.8.2",
+    "version": "1.8.3",
     "modules": [
       "core",
       "store",
@@ -84,9 +85,21 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr"
     ]
   },
-  "selfSerializing": false
+  "selfSerializing": false,
+  "quality": {
+    "scores": {
+      "perf": 22,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }

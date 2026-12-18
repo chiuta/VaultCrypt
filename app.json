@@ -19,8 +19,8 @@
     "vaultcrypt.lang",
     "vaultcrypt.sec"
   ],
-  "sizeBytes": 761850,
-  "sha256": "cb33df958208ffd0297c28dd468bf5cb944aa96e7d273cdc6201116a996babce",
+  "sizeBytes": 763465,
+  "sha256": "8b9724c7eb43f232c168382969a57e5e86779c2e4a1cbd9bcfd3f4eae8071996",
   "csp": {
     "present": true,
     "directives": {

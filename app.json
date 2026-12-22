@@ -19,8 +19,8 @@
     "vaultcrypt.lang",
     "vaultcrypt.sec"
   ],
-  "sizeBytes": 763465,
-  "sha256": "8b9724c7eb43f232c168382969a57e5e86779c2e4a1cbd9bcfd3f4eae8071996",
+  "sizeBytes": 765903,
+  "sha256": "935ec6b7a39fc750502808fa956c8ca66b845024a8ed842139c3ce7be2aee1cb",
   "csp": {
     "present": true,
     "directives": {
@@ -33,7 +33,7 @@
       "base-uri": "'self'",
       "form-action": "'self'",
       "worker-src": "'self' blob:",
-      "script-src": "'self' blob: sha256×9",
+      "script-src": "'self' blob: sha256×10",
       "connect-src": "'self'",
       "manifest-src": "'self'",
       "upgrade-insecure-requests": "''"

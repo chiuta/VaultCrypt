@@ -1,7 +1,7 @@
 /* fff-pwa v1 · generat de fff-kit/pwa/pwa.mjs · fără cereri externe, fără importScripts */
 'use strict';
-var SLUG = "vaultcrypt", VERSION = "3.2.5";
-var PREFIX = 'fff-' + SLUG + '-', CACHE = PREFIX + VERSION + '.u1';   // versiunea nu conține '-', deci sufixul de după ultimul '-' e versiunea
+var SLUG = "vaultcrypt", VERSION = "3.3.0";
+var PREFIX = 'fff-' + SLUG + '-', CACHE = PREFIX + VERSION + '.u42c438da';   // versiunea nu conține '-', deci sufixul de după ultimul '-' e versiunea
 var SHELL = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 /*fff-upd*/self.addEventListener('message',function(e){if(e.data&&(e.data==='SKIP_WAITING'||e.data.type==='SKIP_WAITING'))self.skipWaiting();});

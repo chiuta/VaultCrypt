@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
 
-**Verzió:** 3.2.5 · **Utolsó frissítés:** 2026-12-13
+**Verzió:** 3.3.0 · **Utolsó frissítés:** 2026-12-26
 
 **Állapot:** kísérleti · **Offline:** teljes
 

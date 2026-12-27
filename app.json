@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "vaultcrypt",
   "name": "VaultCrypt — in-browser encryption",
-  "version": "3.3.0",
-  "updated": "2026-12-26",
+  "version": "3.3.1",
+  "updated": "2026-12-27",
   "description": "Encrypt and decrypt any file or text with AES-256 directly in your browser. No server, no account. One offline HTML file. Not independently security-audited.",
   "egress": [],
   "permissions": [
@@ -19,8 +19,8 @@
     "vaultcrypt.lang",
     "vaultcrypt.sec"
   ],
-  "sizeBytes": 770087,
-  "sha256": "ec52504510d9c8c58217bbf5e4b4f82ebb38f318380783ba02a8f948ca6f3c78",
+  "sizeBytes": 775482,
+  "sha256": "9068e58d6bd6ea857d9a13f949a14540ce1c494d01c6d2c240ec69df092b0e98",
   "csp": {
     "present": true,
     "directives": {
@@ -74,7 +74,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.3",
+    "version": "1.8.5",
     "modules": [
       "core",
       "store",
